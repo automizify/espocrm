@@ -1,0 +1,18 @@
+# Use the official EspoCRM image (Apache version)
+FROM espocrm/espocrm:latest
+
+# Set up environment variables for Railway MySQL
+ENV ESPOCRM_DATABASE_PLATFORM=Mysql
+ENV ESPOCRM_DATABASE_HOST=${DATABASE_HOST}
+ENV ESPOCRM_DATABASE_USER=${DATABASE_USER}
+ENV ESPOCRM_DATABASE_PASSWORD=${DATABASE_PASSWORD}
+ENV ESPOCRM_DATABASE_NAME=${DATABASE_NAME}
+ENV ESPOCRM_SITE_URL=${ESPOCRM_SITE_URL}
+ENV ESPOCRM_ADMIN_USERNAME=admin
+ENV ESPOCRM_ADMIN_PASSWORD=admin
+
+# Expose Railway's expected port
+EXPOSE 8080
+
+# Default command from base image
+CMD ["apache2-foreground"]
